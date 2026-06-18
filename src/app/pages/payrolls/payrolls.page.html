@@ -1,0 +1,129 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Slip Gaji</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleTheme()" fill="clear" class="theme-toggle-btn">
+        <ion-icon slot="icon-only" [name]="themeService.isDark ? 'moon' : 'sunny-outline'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingText="Tarik untuk memuat ulang" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading Skeleton -->
+  <div *ngIf="isLoading" class="payroll-list">
+    <ion-card *ngFor="let i of [1,2,3]" class="payroll-card skeleton-card">
+      <ion-card-content>
+        <div class="skeleton-row">
+          <ion-skeleton-text [animated]="true" style="width: 45%; height: 18px;"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" style="width: 25%; height: 22px; border-radius: 12px;"></ion-skeleton-text>
+        </div>
+        <ion-skeleton-text [animated]="true" style="width: 60%; height: 28px; margin-top: 12px;"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 35%; height: 14px; margin-top: 8px;"></ion-skeleton-text>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="!isLoading && errorMessage" class="state-container">
+    <ion-icon name="alert-circle-outline" class="state-icon error-icon"></ion-icon>
+    <p class="state-title">Terjadi Kesalahan</p>
+    <p class="state-subtitle">{{ errorMessage }}</p>
+    <ion-button fill="outline" size="small" (click)="loadPayrolls()">
+      <ion-icon name="refresh-outline" slot="start"></ion-icon>
+      Coba Lagi
+    </ion-button>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && !errorMessage && payrolls.length === 0" class="state-container">
+    <ion-icon name="document-text-outline" class="state-icon"></ion-icon>
+    <p class="state-title">Belum Ada Slip Gaji</p>
+    <p class="state-subtitle">Data slip gaji Anda akan muncul di sini setelah diproses oleh admin.</p>
+  </div>
+
+  <!-- Payroll List -->
+  <div *ngIf="!isLoading && !errorMessage && payrolls.length > 0" class="payroll-list">
+    <ion-card *ngFor="let payroll of payrolls" class="payroll-card" (click)="toggleDetail(payroll)">
+      <ion-card-content>
+        <!-- Header Row: Period + Status -->
+        <div class="card-header-row">
+          <div class="period-label">
+            <ion-icon name="calendar-outline" class="period-icon"></ion-icon>
+            <span>{{ getPeriodLabel(payroll) }}</span>
+          </div>
+          <ion-badge [color]="getStatusColor(payroll.status)" class="status-badge">
+            {{ getStatusLabel(payroll.status) }}
+          </ion-badge>
+        </div>
+
+        <!-- Total Salary -->
+        <div class="total-salary">
+          {{ formatCurrency(payroll.total_salary) }}
+        </div>
+
+        <!-- Expand hint -->
+        <div class="expand-hint">
+          <span>{{ payroll.expanded ? 'Sembunyikan detail' : 'Lihat detail' }}</span>
+          <ion-icon [name]="payroll.expanded ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+        </div>
+
+        <!-- Expandable Detail Breakdown -->
+        <div class="detail-breakdown" *ngIf="payroll.expanded">
+          <div class="divider"></div>
+
+          <div class="breakdown-row">
+            <span class="breakdown-label">Gaji Pokok</span>
+            <span class="breakdown-value">{{ formatCurrency(payroll.base_salary) }}</span>
+          </div>
+
+          <div class="breakdown-row">
+            <span class="breakdown-label">Lembur ({{ payroll.overtime_hours || 0 }} jam)</span>
+            <span class="breakdown-value add">+ {{ formatCurrency(payroll.overtime_pay) }}</span>
+          </div>
+
+          <div class="breakdown-row">
+            <span class="breakdown-label">Potongan</span>
+            <span class="breakdown-value deduct">- {{ formatCurrency(payroll.deductions) }}</span>
+          </div>
+
+          <div *ngIf="payroll.deduction_details" class="deduction-details">
+            <span class="breakdown-label-small">Rincian: {{ formatDeductionDetails(payroll.deduction_details) }}</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="breakdown-row total-row">
+            <span class="breakdown-label">Total Diterima</span>
+            <span class="breakdown-value total">{{ formatCurrency(payroll.total_salary) }}</span>
+          </div>
+
+          <!-- Export PDF Button -->
+          <div class="export-pdf-wrapper" style="margin: 14px 0 8px 0;">
+            <ion-button expand="block" fill="outline" color="primary" size="small" class="export-pdf-btn" (click)="exportPdf(payroll, $event)">
+              <ion-icon name="download-outline" slot="start"></ion-icon>
+              Unduh / Ekspor PDF Slip Gaji
+            </ion-button>
+          </div>
+
+          <div *ngIf="payroll.paid_at" class="paid-info">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <span>Dibayar pada {{ payroll.paid_at | date:'d MMMM yyyy' }}</span>
+          </div>
+
+          <div *ngIf="payroll.notes" class="notes-info">
+            <ion-icon name="chatbox-ellipses-outline"></ion-icon>
+            <span>{{ payroll.notes }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

@@ -1,0 +1,304 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+@import "@ionic/angular/css/palettes/dark.class.css";
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+
+// ============================================================
+// Dark Mode — Global App-Level Overrides
+// ============================================================
+// These styles complement variables.scss .ion-palette-dark
+// by targeting specific Ionic components and custom elements
+// that don't respond to CSS variable changes alone.
+// ============================================================
+
+.ion-palette-dark {
+
+  // ── Toolbar with color="primary" — keep it but darken the shade ──
+  ion-toolbar[color="primary"] {
+    --ion-color-base: #121212 !important;   // dark charcoal
+    --ion-color-contrast: #ffffff !important;
+  }
+
+  // ── Cards ──
+  ion-card {
+    --background: #121212;
+    --color: #ffffff;
+    border: 1px solid #222222;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+    ion-card-content {
+      color: #e2e8f0;
+    }
+  }
+
+  // ── Items & lists ──
+  ion-item {
+    --background: #121212;
+    --color: #ffffff;
+    --border-color: #222222;
+  }
+
+  ion-list {
+    --ion-item-background: #121212;
+    background: transparent;
+  }
+
+  // ── Inputs, selects, textareas ──
+  ion-input,
+  ion-textarea,
+  ion-select {
+    --color: #ffffff;
+    --placeholder-color: #94a3b8;
+  }
+
+  // ── Modals & Popover ──
+  ion-modal {
+    --background: #000000 !important;
+    --ion-background-color: #000000 !important;
+
+    ion-content {
+      --background: #000000 !important;
+      background: #000000 !important;
+    }
+
+    ion-toolbar {
+      --background: #121212 !important;
+      --ion-color-base: #121212 !important;
+      --ion-color-contrast: #ffffff !important;
+      border-bottom: 1px solid #222222;
+    }
+
+    .form-container {
+      background: #000000 !important;
+    }
+
+    .form-group {
+      .form-label {
+        color: #e2e8f0 !important;
+      }
+
+      .form-input {
+        --background: #121212 !important;
+        background: #121212 !important;
+        border-color: #222222 !important;
+        --color: #ffffff !important;
+        color: #ffffff !important;
+
+        ion-input,
+        ion-textarea,
+        ion-select {
+          --color: #ffffff !important;
+          color: #ffffff !important;
+          
+          input {
+            color: #ffffff !important;
+          }
+        }
+
+        &:focus-within {
+          border-color: #818cf8 !important;
+        }
+      }
+    }
+  }
+
+  ion-popover {
+    --background: #121212;
+  }
+
+
+  // ── Badges ──
+  ion-badge[color="light"] {
+    --ion-color-light: #334155;
+    --ion-color-light-contrast: #cbd5e1;
+  }
+
+  // ── Segment ──
+  ion-segment {
+    --background: rgba(255, 255, 255, 0.06);
+  }
+
+  ion-segment-button {
+    --color: #94a3b8;
+    --color-checked: #818cf8;
+    --indicator-color: rgba(129, 140, 248, 0.15);
+  }
+
+  // ── Alert & action sheet ──
+  ion-alert {
+    .alert-wrapper {
+      --background: #1e293b;
+      --ion-text-color: #e2e8f0;
+    }
+  }
+
+  // ── Skeleton text shimmer ──
+  ion-skeleton-text {
+    --background: #334155;
+    --background-rgb: 51, 65, 85;
+  }
+
+  // ── Refresher ──
+  ion-refresher-content {
+    --color: #94a3b8;
+  }
+
+  // ── Toggle appearance ──
+  ion-toggle {
+    --background: #334155;
+    --background-checked: #818cf8;
+    --handle-background: #e2e8f0;
+    --handle-background-checked: #ffffff;
+  }
+
+  // ── FAB button dark ──
+  ion-fab {
+    background: transparent !important;
+  }
+  
+  ion-fab-button[color="primary"] {
+    --ion-color-base: #6366f1;
+    --ion-color-contrast: #ffffff;
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    --background: #6366f1 !important;
+    background: transparent !important;
+  }
+
+
+  // ── Loading spinner ──
+  ion-loading {
+    --background: #1e293b;
+    --spinner-color: #818cf8;
+    color: #e2e8f0;
+  }
+}
+
+
+// ============================================================
+// Dark Mode Toggle Button — Global Style
+// ============================================================
+// Consistent look for the sun/moon icon button in all navbars.
+// ============================================================
+
+.theme-toggle-btn {
+  --color: #94a3b8;
+  --padding-start: 6px;
+  --padding-end: 6px;
+  transition: transform 0.3s ease;
+
+  ion-icon {
+    font-size: 22px;
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+// When dark is active, glow the moon icon
+.ion-palette-dark .theme-toggle-btn {
+  --color: #fbbf24;
+
+  ion-icon {
+    filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.4));
+  }
+}
+
+// ============================================================
+// SweetAlert2 - Theme & Styling Customization
+// ============================================================
+.swal-custom-popup {
+  border-radius: 20px !important;
+  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.15), 0 8px 10px -6px rgb(0 0 0 / 0.15) !important;
+  padding: 1.5rem !important;
+  width: 90% !important;
+  max-width: 400px !important;
+}
+
+.swal-custom-title {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  margin-top: 1rem !important;
+  padding: 0 !important;
+}
+
+.swal-custom-html {
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  margin-top: 0.5rem !important;
+  padding: 0 !important;
+  color: inherit !important;
+}
+
+.swal-custom-confirm-btn {
+  padding: 0.6rem 2rem !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.2s ease !important;
+  
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.4) !important;
+  }
+}
+
+.swal-custom-cancel-btn {
+  padding: 0.6rem 2rem !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+// Dark mode overrides
+.ion-palette-dark {
+  .swal-custom-popup {
+    border: 1px solid #1e293b !important;
+    background: #000000 !important;
+    color: #ffffff !important;
+  }
+  
+  .swal-custom-confirm-btn {
+    box-shadow: 0 4px 12px rgba(129, 140, 248, 0.25) !important;
+  }
+}
+

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-opacity="0.3" />
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1080" height="1920" fill="url(#bgGradient)" />
+  
+  <!-- Abstract Shapes / Logo Placeholder -->
+  <g transform="translate(540, 960)" filter="url(#shadow)">
+    <!-- Outer circle -->
+    <circle cx="0" cy="0" r="180" fill="rgba(255, 255, 255, 0.15)" />
+    <!-- Inner circle -->
+    <circle cx="0" cy="0" r="140" fill="rgba(255, 255, 255, 0.25)" />
+    <!-- Center shape -->
+    <circle cx="0" cy="0" r="100" fill="#FFFFFF" />
+    
+    <!-- Stylized H -->
+    <path d="M-35,-40 L-15,-40 L-15,-10 L15,-10 L15,-40 L35,-40 L35,40 L15,40 L15,10 L-15,10 L-15,40 L-35,40 Z" fill="#4F46E5" />
+  </g>
+  
+  <!-- Text Logo -->
+  <text x="540" y="1250" font-family="Arial, sans-serif" font-size="80" font-weight="bold" fill="#FFFFFF" text-anchor="middle" letter-spacing="4">HRIS</text>
+  <text x="540" y="1320" font-family="Arial, sans-serif" font-size="36" font-weight="normal" fill="rgba(255, 255, 255, 0.8)" text-anchor="middle" letter-spacing="2">SYSTEM</text>
+</svg>

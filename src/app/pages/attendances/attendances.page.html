@@ -1,0 +1,136 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ userRole === 'manager' ? 'Monitoring Absensi Tim' : 'Riwayat Kehadiran' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleTheme()" fill="clear" class="theme-toggle-btn">
+        <ion-icon slot="icon-only" [name]="themeService.isDark ? 'moon' : 'sunny-outline'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Month Filter -->
+  <div class="filter-section">
+    <ion-item lines="none" class="month-select">
+      <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+      <ion-select
+        [(ngModel)]="selectedMonth"
+        (ionChange)="onMonthChange()"
+        interface="popover"
+        placeholder="Pilih Bulan"
+        label="Periode"
+        labelPlacement="stacked"
+      >
+        <ion-select-option *ngFor="let month of monthOptions" [value]="month.value">
+          {{ month.label }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+  </div>
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingText="Tarik untuk refresh" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading Skeleton -->
+  <div *ngIf="isLoading" class="attendance-list">
+    <ion-card *ngFor="let i of [1,2,3,4,5]" class="attendance-card skeleton-card">
+      <ion-card-content>
+        <ion-skeleton-text [animated]="true" style="width: 60%; height: 16px; margin-bottom: 12px;"></ion-skeleton-text>
+        <div style="display: flex; gap: 24px;">
+          <ion-skeleton-text [animated]="true" style="width: 30%; height: 14px;"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" style="width: 30%; height: 14px;"></ion-skeleton-text>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Team Today Summary (Manager) -->
+  <div *ngIf="!isLoading && userRole === 'manager'" class="attendance-list">
+    <ion-card class="attendance-card">
+      <ion-card-content>
+        <div class="card-header-row">
+          <div class="date-label">
+            <ion-icon name="people-outline" color="primary"></ion-icon>
+            <span>Status Tim Hari Ini</span>
+          </div>
+        </div>
+
+        <div *ngIf="teamTodayAttendances.length === 0" class="notes-row">
+          <ion-icon name="information-circle-outline" color="medium"></ion-icon>
+          <span class="notes-text">Belum ada data tim untuk ditampilkan.</span>
+        </div>
+
+        <div *ngFor="let member of teamTodayAttendances" class="team-row">
+          <div class="team-info">
+            <div class="team-name">{{ member.name }}</div>
+            <div class="team-position">{{ member.position?.name || '-' }}</div>
+          </div>
+          <ion-badge [color]="getTeamMemberStatusColor(member)" class="status-badge">
+            {{ getTeamMemberStatus(member) }}
+          </ion-badge>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Attendance List -->
+  <div *ngIf="!isLoading && attendances.length > 0" class="attendance-list">
+    <ion-card *ngFor="let att of attendances" class="attendance-card">
+      <ion-card-content>
+        <div class="card-header-row">
+          <div class="date-label">
+            <ion-icon name="calendar-clear-outline" color="primary"></ion-icon>
+            <span>{{ userRole === 'manager' ? (att.user?.name || '-') + ' • ' + formatDate(att.date) : formatDate(att.date) }}</span>
+          </div>
+          <ion-badge [color]="getStatusColor(att.status)" class="status-badge">
+            {{ getStatusLabel(att.status) }}
+          </ion-badge>
+        </div>
+
+        <!-- Discipline Status Badge -->
+        <div class="discipline-badge" *ngIf="userRole !== 'manager' && (att.status === 'present' || att.status === 'late')" 
+             [ngClass]="att.status === 'present' ? 'badge-ontime' : 'badge-late'">
+          <ion-icon [name]="att.status === 'present' ? 'shield-checkmark-outline' : 'warning-outline'"></ion-icon>
+          <span>{{ att.status === 'present' ? 'Disiplin (On Time)' : 'Tidak On Time (Terlambat)' }}</span>
+        </div>
+
+        <div class="time-row">
+          <div class="time-block">
+            <div class="time-label">
+              <ion-icon name="log-in-outline" color="success"></ion-icon>
+              <span>Masuk</span>
+            </div>
+            <span class="time-value">{{ formatTime(att.check_in_time) }}</span>
+          </div>
+
+          <div class="time-divider"></div>
+
+          <div class="time-block">
+            <div class="time-label">
+              <ion-icon name="log-out-outline" color="danger"></ion-icon>
+              <span>Keluar</span>
+            </div>
+            <span class="time-value">{{ formatTime(att.check_out_time) }}</span>
+          </div>
+        </div>
+
+        <div *ngIf="att.notes" class="notes-row">
+          <ion-icon name="document-text-outline" color="medium"></ion-icon>
+          <span class="notes-text">{{ att.notes }}</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && attendances.length === 0" class="empty-state">
+    <ion-icon name="clipboard-outline" color="medium"></ion-icon>
+    <h3>Tidak Ada Data</h3>
+    <p>Belum ada riwayat kehadiran untuk periode ini.</p>
+  </div>
+</ion-content>

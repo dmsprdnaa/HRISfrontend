@@ -1,0 +1,339 @@
+// Payrolls Page - Premium Styling
+// Primary: Indigo #4f46e5 | Secondary: Slate #475569
+
+ion-toolbar {
+  --background: #4f46e5;
+  --color: #ffffff;
+
+  ion-back-button {
+    --color: #ffffff;
+  }
+}
+
+ion-content {
+  --background: #f1f5f9;
+}
+
+// === State Containers (Empty / Error) ===
+.state-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 32px;
+  text-align: center;
+
+  .state-icon {
+    font-size: 64px;
+    color: #cbd5e1;
+    margin-bottom: 16px;
+
+    &.error-icon {
+      color: #ef4444;
+    }
+  }
+
+  .state-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 6px 0;
+  }
+
+  .state-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #94a3b8;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+    max-width: 280px;
+  }
+
+  ion-button {
+    --border-color: #4f46e5;
+    --color: #4f46e5;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    --border-radius: 10px;
+  }
+}
+
+// === Payroll List ===
+.payroll-list {
+  padding: 12px 16px 24px;
+}
+
+// === Payroll Card ===
+.payroll-card {
+  border-radius: 16px;
+  margin: 0 0 14px 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --background: #ffffff;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+
+  &:active {
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  ion-card-content {
+    padding: 18px 20px;
+  }
+}
+
+// === Card Header Row ===
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.period-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+
+  .period-icon {
+    font-size: 16px;
+    color: #94a3b8;
+  }
+}
+
+.status-badge {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+// === Total Salary ===
+.total-salary {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: #4f46e5;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+// === Expand Hint ===
+.expand-hint {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+
+  ion-icon {
+    font-size: 14px;
+  }
+}
+
+// === Detail Breakdown ===
+.detail-breakdown {
+  animation: slideDown 0.25s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 14px 0;
+}
+
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.breakdown-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.breakdown-label-small {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 400;
+  font-style: italic;
+  padding-left: 4px;
+}
+
+.breakdown-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+
+  &.add {
+    color: #16a34a;
+  }
+
+  &.deduct {
+    color: #ef4444;
+  }
+
+  &.total {
+    font-size: 16px;
+    font-weight: 800;
+    color: #4f46e5;
+  }
+}
+
+.total-row {
+  padding: 4px 0 2px;
+}
+
+.deduction-details {
+  padding: 2px 0 4px;
+}
+
+// === Paid / Notes Info ===
+.paid-info,
+.notes-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.4;
+
+  ion-icon {
+    font-size: 15px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+}
+
+.paid-info {
+  ion-icon {
+    color: #16a34a;
+  }
+}
+
+.notes-info {
+  ion-icon {
+    color: #94a3b8;
+  }
+}
+
+// === Skeleton ===
+.skeleton-card {
+  ion-card-content {
+    padding: 20px;
+  }
+
+  .skeleton-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+:host-context(.ion-palette-dark) {
+  ion-content {
+    --background: #000000;
+  }
+
+  .state-container {
+    .state-title {
+      color: #ffffff;
+    }
+    .state-subtitle {
+      color: #cbd5e1;
+    }
+  }
+
+  .payroll-card {
+    --background: #121212;
+    border: 1px solid #222222;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .period-label {
+    color: #cbd5e1;
+    .period-icon {
+      color: #94a3b8;
+    }
+  }
+
+  .total-salary {
+    color: #818cf8;
+  }
+
+  .expand-hint {
+    color: #94a3b8;
+  }
+
+  .divider {
+    background: #222222;
+  }
+
+  .breakdown-label {
+    color: #cbd5e1;
+  }
+
+  .breakdown-label-small {
+    color: #94a3b8;
+  }
+
+  .breakdown-value {
+    color: #ffffff;
+
+    &.add {
+      color: #4ade80;
+    }
+
+    &.deduct {
+      color: #f87171;
+    }
+
+    &.total {
+      color: #818cf8;
+    }
+  }
+
+  .paid-info {
+    color: #cbd5e1;
+    ion-icon {
+      color: #4ade80;
+    }
+  }
+
+  .notes-info {
+    color: #cbd5e1;
+    ion-icon {
+      color: #94a3b8;
+    }
+  }
+}
+

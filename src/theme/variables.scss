@@ -1,0 +1,95 @@
+// Ionic Variables and Theming. For more info, please see:
+// http://ionicframework.com/docs/theming/
+
+/** Ionic CSS Variables **/
+:root {
+  /** primary (Indigo) **/
+  --ion-color-primary: #4f46e5;
+  --ion-color-primary-rgb: 79,70,229;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255,255,255;
+  --ion-color-primary-shade: #4338ca;
+  --ion-color-primary-tint: #6366f1;
+
+  /** secondary (Slate) **/
+  --ion-color-secondary: #475569;
+  --ion-color-secondary-rgb: 71,85,105;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255,255,255;
+  --ion-color-secondary-shade: #334155;
+  --ion-color-secondary-tint: #64748b;
+
+  /** background & text **/
+  --ion-background-color: #f8fafc;
+  --ion-text-color: #0f172a;
+  
+  --ion-font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+}
+
+// ============================================================
+// PREMIUM DARK MODE — Elegant Slate / Indigo Theme
+// ============================================================
+// Uses dark.class.css approach → activated via .ion-palette-dark
+// on <html>. These overrides ensure a cohesive, polished look.
+// ============================================================
+
+.ion-palette-dark {
+  // ── Core Ionic overrides ───────────────────────────────
+  --ion-background-color: #000000;
+  --ion-background-color-rgb: 0, 0, 0;
+
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+
+  --ion-color-step-50:  #080808;
+  --ion-color-step-100: #101010;
+  --ion-color-step-150: #181818;
+  --ion-color-step-200: #202020;
+  --ion-color-step-250: #282828;
+  --ion-color-step-300: #303030;
+  --ion-color-step-350: #383838;
+  --ion-color-step-400: #404040;
+  --ion-color-step-450: #484848;
+  --ion-color-step-500: #505050;
+  --ion-color-step-550: #585858;
+  --ion-color-step-600: #606060;
+  --ion-color-step-650: #707070;
+  --ion-color-step-700: #808080;
+  --ion-color-step-750: #909090;
+  --ion-color-step-800: #a0a0a0;
+  --ion-color-step-850: #b0b0b0;
+  --ion-color-step-900: #c0c0c0;
+  --ion-color-step-950: #d0d0d0;
+
+  // Primary tweaked for dark bg — slightly lighter/brighter indigo
+  --ion-color-primary: #818cf8;
+  --ion-color-primary-rgb: 129, 140, 248;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+  --ion-color-primary-shade: #6366f1;
+  --ion-color-primary-tint: #a5b4fc;
+
+  // Secondary in dark
+  --ion-color-secondary: #94a3b8;
+  --ion-color-secondary-rgb: 148, 163, 184;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0, 0, 0;
+  --ion-color-secondary-shade: #64748b;
+  --ion-color-secondary-tint: #cbd5e1;
+
+  // Toolbar
+  --ion-toolbar-background: #121212;
+  --ion-toolbar-color: #ffffff;
+
+  // Items, cards, modals
+  --ion-item-background: #121212;
+  --ion-card-background: #121212;
+
+  // Tab bar
+  --ion-tab-bar-background: #121212;
+  --ion-tab-bar-color: #94a3b8;
+  --ion-tab-bar-color-selected: #818cf8;
+
+  // Borders
+  --ion-border-color: #222222;
+}

@@ -1,0 +1,178 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Profil</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleTheme()" fill="clear" class="theme-toggle-btn">
+        <ion-icon slot="icon-only" [name]="themeService.isDark ? 'moon' : 'sunny-outline'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingText="Tarik untuk refresh" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading Skeleton -->
+  <div *ngIf="isLoading" style="padding: 16px;">
+    <div style="display: flex; flex-direction: column; align-items: center; padding: 24px 0;">
+      <ion-avatar style="width: 80px; height: 80px; margin-bottom: 12px;">
+        <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+      </ion-avatar>
+      <ion-skeleton-text [animated]="true" style="width: 50%; height: 20px; margin-bottom: 8px;"></ion-skeleton-text>
+      <ion-skeleton-text [animated]="true" style="width: 30%; height: 14px;"></ion-skeleton-text>
+    </div>
+    <ion-card *ngFor="let i of [1,2]" style="border-radius: 14px; margin: 8px 0;">
+      <ion-card-content>
+        <ion-skeleton-text [animated]="true" style="width: 40%; height: 16px; margin-bottom: 16px;"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 80%; height: 14px; margin-bottom: 12px;"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 60%; height: 14px;"></ion-skeleton-text>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div *ngIf="!isLoading && user">
+    <!-- Profile Header/Avatar Banner -->
+    <div class="profile-banner">
+      <div class="avatar-wrapper">
+        <div class="avatar-placeholder">
+          {{ user.name.substring(0, 2).toUpperCase() }}
+        </div>
+      </div>
+      <h2 class="profile-name">{{ user.name }}</h2>
+      <p class="profile-role">
+        {{ user.position?.name || 'Karyawan' }} &bull; {{ user.department?.name || 'HRIS' }}
+      </p>
+    </div>
+
+    <div class="profile-content">
+      <!-- Kepegawaian Info Card -->
+      <ion-card class="profile-card">
+        <ion-card-content>
+          <h3 class="card-title">
+            <ion-icon name="business-outline" color="primary"></ion-icon>
+            Informasi Pekerjaan
+          </h3>
+          <div class="info-row">
+            <span class="info-label">Email</span>
+            <span class="info-value">{{ user.email }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Peran</span>
+            <span class="info-value">{{ getRoleLabel(user.role) }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Departemen</span>
+            <span class="info-value">{{ user.department?.name || '-' }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Jabatan</span>
+            <span class="info-value">{{ user.position?.name || '-' }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Tanggal Bergabung</span>
+            <span class="info-value">{{ formatDate(user.join_date) }}</span>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+
+
+      <!-- Edit Profile Card -->
+      <ion-card class="profile-card">
+        <ion-card-content>
+          <h3 class="card-title">
+            <ion-icon name="person-outline" color="primary"></ion-icon>
+            Ubah Data Diri
+          </h3>
+
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap</label>
+            <ion-item lines="none" class="form-input">
+              <ion-input [(ngModel)]="profileForm.name" placeholder="Masukkan nama lengkap"></ion-input>
+            </ion-item>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">No. Telepon / WA</label>
+            <ion-item lines="none" class="form-input">
+              <ion-input type="tel" [(ngModel)]="profileForm.phone" placeholder="Masukkan nomor telepon"></ion-input>
+            </ion-item>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Alamat Tinggal</label>
+            <ion-item lines="none" class="form-input textarea-input">
+              <ion-textarea [(ngModel)]="profileForm.address" placeholder="Masukkan alamat lengkap" [rows]="2" [autoGrow]="true"></ion-textarea>
+            </ion-item>
+          </div>
+
+          <ion-button
+            expand="block"
+            color="primary"
+            class="save-btn"
+            [disabled]="!isProfileFormValid() || isSavingProfile"
+            (click)="updateProfile()"
+          >
+            <ion-spinner *ngIf="isSavingProfile" name="crescent" slot="start"></ion-spinner>
+            <ion-icon *ngIf="!isSavingProfile" name="save-outline" slot="start"></ion-icon>
+            Simpan Perubahan
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Change Password Card -->
+      <ion-card class="profile-card">
+        <ion-card-content>
+          <h3 class="card-title">
+            <ion-icon name="key-outline" color="primary"></ion-icon>
+            Ganti Password
+          </h3>
+
+          <div class="form-group">
+            <label class="form-label">Password Lama</label>
+            <ion-item lines="none" class="form-input">
+              <ion-input type="password" [(ngModel)]="passwordForm.old_password" placeholder="Masukkan password saat ini"></ion-input>
+            </ion-item>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password Baru</label>
+            <ion-item lines="none" class="form-input">
+              <ion-input type="password" [(ngModel)]="passwordForm.new_password" placeholder="Masukkan password baru"></ion-input>
+            </ion-item>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Konfirmasi Password Baru</label>
+            <ion-item lines="none" class="form-input">
+              <ion-input type="password" [(ngModel)]="passwordForm.new_password_confirmation" placeholder="Ulangi password baru"></ion-input>
+            </ion-item>
+            <div class="password-mismatch-warning" *ngIf="passwordForm.new_password && passwordForm.new_password_confirmation && passwordForm.new_password !== passwordForm.new_password_confirmation">
+              * Password baru dan konfirmasi tidak cocok.
+            </div>
+          </div>
+
+          <ion-button
+            expand="block"
+            color="secondary"
+            class="save-btn"
+            [disabled]="!isPasswordFormValid() || isSavingPassword"
+            (click)="changePassword()"
+          >
+            <ion-spinner *ngIf="isSavingPassword" name="crescent" slot="start"></ion-spinner>
+            <ion-icon *ngIf="!isSavingPassword" name="lock-closed-outline" slot="start"></ion-icon>
+            Ubah Password
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- Bottom spacing -->
+  <div style="height: 24px;"></div>
+</ion-content>

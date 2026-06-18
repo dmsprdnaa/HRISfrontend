@@ -1,0 +1,251 @@
+ion-segment {
+  --background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 2px;
+  margin: 8px 16px 12px;
+  width: calc(100% - 32px);
+
+  ion-segment-button {
+    --color: #e0e7ff;
+    --color-checked: #4f46e5;
+    --background-checked: #ffffff;
+    --border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 38px;
+  }
+}
+
+.approval-list {
+  padding: 8px 12px 30px;
+}
+
+.approval-card {
+  margin: 12px 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f1f5f9;
+  background: #ffffff;
+
+  ion-card-content {
+    padding: 16px;
+  }
+}
+
+.user-info-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+
+  .avatar-initials {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #eef2ff;
+    color: #4f46e5;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+  }
+
+  .user-details {
+    h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 3px;
+    }
+
+    p {
+      font-size: 12px;
+      color: #64748b;
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+}
+
+.request-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+
+  .detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+
+    .detail-label {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .detail-value {
+      color: #0f172a;
+      font-weight: 600;
+
+      &.highlight {
+        color: #4f46e5;
+      }
+    }
+
+    .day-badge {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+  }
+
+  .reason-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-top: 4px;
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 3px solid #cbd5e1;
+
+    .reason-text {
+      font-size: 13px;
+      color: #475569;
+      margin: 0;
+      font-style: italic;
+      line-height: 1.4;
+    }
+  }
+}
+
+.action-buttons-row {
+  display: flex;
+  gap: 10px;
+
+  .btn-action {
+    flex: 1;
+    --border-radius: 12px;
+    height: 40px;
+    font-weight: 600;
+    font-size: 13px;
+    margin: 0;
+
+    ion-icon {
+      font-size: 16px;
+    }
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 32px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #94a3b8;
+    margin: 0;
+  }
+}
+
+:host-context(.ion-palette-dark) {
+  ion-segment {
+    --background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.4);
+
+    ion-segment-button {
+      --color: #94a3b8;
+      --color-checked: #818cf8;
+      --background-checked: #121212;
+    }
+  }
+
+  .approval-card {
+    background: #121212;
+    border-color: #222222;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .user-info-row {
+    border-bottom: 1px solid #222222;
+
+    .avatar-initials {
+      background: #1e1b4b;
+      color: #a5b4fc;
+      border-color: #312e81;
+    }
+
+    .user-details {
+      h4 {
+        color: #ffffff;
+      }
+      p {
+        color: #cbd5e1;
+      }
+    }
+  }
+
+  .request-details {
+    .detail-item {
+      .detail-label {
+        color: #94a3b8;
+      }
+      .detail-value {
+        color: #ffffff;
+
+        &.highlight {
+          color: #818cf8;
+        }
+      }
+      .day-badge {
+        background: #000000;
+        color: #cbd5e1;
+      }
+    }
+
+    .reason-item {
+      background: #000000;
+      border-left-color: #222222;
+
+      .reason-text {
+        color: #cbd5e1;
+      }
+    }
+  }
+
+  .empty-state {
+    h3 {
+      color: #ffffff;
+    }
+    p {
+      color: #cbd5e1;
+    }
+  }
+}
+

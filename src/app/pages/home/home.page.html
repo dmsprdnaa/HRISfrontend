@@ -1,0 +1,237 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Dashboard</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleTheme()" fill="clear" class="theme-toggle-btn">
+        <ion-icon slot="icon-only" [name]="themeService.isDark ? 'moon' : 'sunny-outline'"></ion-icon>
+      </ion-button>
+      <ion-button (click)="onLogout()" fill="clear" color="medium">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-circle-outline"
+      refreshingSpinner="crescent">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Welcome Card -->
+  <div class="welcome-card">
+    <div class="welcome-content">
+      <div class="greeting-section">
+        <p class="greeting-label">Selamat Datang,</p>
+        <h2 class="user-name">{{ userName }}</h2>
+      </div>
+      <div class="datetime-section">
+        <p class="current-day">{{ currentDay }}</p>
+        <p class="current-date">{{ currentDate }}</p>
+        <p class="current-time">{{ currentTime }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attendance Action Section -->
+  <div class="attendance-section" *ngIf="userRole !== 'manager' && userRole !== 'admin'">
+    <div class="clock-button-wrapper">
+      <button
+        class="clock-button"
+        [class.checked-in]="isCheckedIn && !isCheckedOut"
+        [class.completed]="isAttendanceComplete"
+        [disabled]="isAttendanceComplete"
+        (click)="onAttendanceAction()">
+        <div class="pulse-ring" *ngIf="isCheckedIn && !isCheckedOut"></div>
+        <div class="button-inner">
+          <ion-icon [name]="attendanceButtonIcon"></ion-icon>
+          <span class="button-label">{{ attendanceButtonLabel }}</span>
+        </div>
+      </button>
+    </div>
+    <p class="attendance-status" [class.working]="isCheckedIn && !isCheckedOut" [class.done]="isAttendanceComplete">
+      <ion-icon [name]="isAttendanceComplete ? 'checkmark-circle' : (isCheckedIn ? 'time' : 'alert-circle')" class="status-icon"></ion-icon>
+      {{ attendanceStatus }}
+    </p>
+
+    <!-- Discipline Status (Tingkat Kedisiplinan) -->
+    <div class="discipline-badge" *ngIf="todayAttendance?.status" 
+         [ngClass]="todayAttendance?.status === 'present' ? 'badge-ontime' : 'badge-late'">
+      <ion-icon [name]="todayAttendance?.status === 'present' ? 'shield-checkmark-outline' : 'warning-outline'"></ion-icon>
+      <span>{{ todayAttendance?.status === 'present' ? 'Disiplin (On Time)' : 'Tidak On Time (Terlambat)' }}</span>
+    </div>
+
+    <!-- Today's Time -->
+    <div class="time-display" *ngIf="todayAttendance">
+      <div class="time-item">
+        <ion-icon name="enter-outline" color="success"></ion-icon>
+        <div class="time-info">
+          <span class="time-label">Masuk</span>
+          <span class="date-value" style="font-size: 0.75rem; color: var(--ion-color-medium); margin-bottom: 2px; font-weight: 500;">{{ formatDate(todayAttendance.check_in_time) }}</span>
+          <span class="time-value">{{ formatTime(todayAttendance.check_in_time) }}</span>
+        </div>
+      </div>
+      <div class="time-divider"></div>
+      <div class="time-item">
+        <ion-icon name="exit-outline" color="danger"></ion-icon>
+        <div class="time-info">
+          <span class="time-label">Pulang</span>
+          <span class="date-value" style="font-size: 0.75rem; color: var(--ion-color-medium); margin-bottom: 2px; font-weight: 500;">{{ formatDate(todayAttendance.check_out_time) }}</span>
+          <span class="time-value">{{ formatTime(todayAttendance.check_out_time) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-section">
+    <h3 class="section-title">{{ userRole === 'manager' ? 'Ringkasan Tim Anda' : 'Ringkasan Bulan Ini' }}</h3>
+    
+    <!-- Employee Stats Cards -->
+    <div class="stats-row" *ngIf="userRole !== 'manager'">
+      <div class="stat-card">
+        <div class="stat-icon-wrapper hadir">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ totalHadir }}</span>
+          <span class="stat-label">Hadir</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrapper cuti">
+          <ion-icon name="airplane-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ totalCuti }}</span>
+          <span class="stat-label">Cuti</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrapper lembur">
+          <ion-icon name="moon-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ totalLembur }}</span>
+          <span class="stat-label">Lembur</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manager/Admin Stats Cards (SRS Page 9) -->
+    <div class="stats-row" *ngIf="userRole === 'manager'">
+      <div class="stat-card">
+        <div class="stat-icon-wrapper hadir">
+          <ion-icon name="people-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ subordinatesCount }}</span>
+          <span class="stat-label">Karyawan</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrapper cuti">
+          <ion-icon name="airplane-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ pendingLeavesCount }}</span>
+          <span class="stat-label">Cuti Pending</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrapper lembur">
+          <ion-icon name="moon-outline"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-value">{{ pendingOvertimesCount }}</span>
+          <span class="stat-label">Lembur Pending</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manager Team Attendance Status (SRS Page 9: status absensi tim) -->
+    <div class="manager-team-card" *ngIf="userRole === 'manager'">
+      <h4>Status Kehadiran Tim</h4>
+      <div class="team-stat-item">
+        <span>Hadir Hari Ini</span>
+        <span class="team-stat-value green">{{ presentTodayCount }} / {{ subordinatesCount }} Orang</span>
+      </div>
+      <div class="team-stat-item">
+        <span>Rasio Kehadiran Bulan Ini</span>
+        <span class="team-stat-value indigo">{{ teamAttendanceRate }}%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Navigation -->
+  <div class="nav-section">
+    <h3 class="section-title">Menu Utama</h3>
+    <div class="nav-grid">
+      <div class="nav-item" *ngIf="userRole === 'manager'" (click)="navigateTo('/team')">
+        <div class="nav-icon-wrapper">
+          <ion-icon name="people-outline"></ion-icon>
+        </div>
+        <span class="nav-label">Tim Saya</span>
+      </div>
+      <div class="nav-item" *ngIf="userRole === 'manager'" (click)="navigateTo('/attendances')">
+        <div class="nav-icon-wrapper">
+          <ion-icon name="pulse-outline"></ion-icon>
+        </div>
+        <span class="nav-label">Monitoring Tim</span>
+      </div>
+      <div class="nav-item" *ngIf="userRole !== 'manager'" (click)="navigateTo('/attendances')">
+        <div class="nav-icon-wrapper">
+          <ion-icon name="finger-print-outline"></ion-icon>
+        </div>
+        <span class="nav-label">Absensi</span>
+      </div>
+      <div class="nav-item" *ngIf="userRole !== 'manager'" (click)="navigateTo('/leaves')">
+        <div class="nav-icon-wrapper">
+          <ion-icon name="airplane-outline"></ion-icon>
+        </div>
+        <span class="nav-label">Cuti</span>
+      </div>
+      <div class="nav-item" *ngIf="userRole !== 'manager'" (click)="navigateTo('/overtimes')">
+        <div class="nav-icon-wrapper">
+          <ion-icon name="timer-outline"></ion-icon>
+        </div>
+        <span class="nav-label">Lembur</span>
+      </div>
+      <div class="nav-item" (click)="navigateTo('/payrolls')">
+        <div class="nav-icon-wrapper">
+          <ion-icon name="wallet-outline"></ion-icon>
+        </div>
+        <span class="nav-label">{{ userRole === 'manager' ? 'Slip Gaji Saya' : 'Gaji' }}</span>
+      </div>
+      <div class="nav-item" *ngIf="userRole === 'manager'" (click)="navigateToApprovals('leaves')">
+        <div class="nav-icon-wrapper">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </div>
+        <span class="nav-label">Persetujuan Cuti</span>
+      </div>
+      <div class="nav-item" *ngIf="userRole === 'manager'" (click)="navigateToApprovals('overtimes')">
+        <div class="nav-icon-wrapper">
+          <ion-icon name="timer-outline"></ion-icon>
+        </div>
+        <span class="nav-label">Persetujuan Lembur</span>
+      </div>
+      <div class="nav-item" (click)="navigateTo('/profile')">
+        <div class="nav-icon-wrapper">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <span class="nav-label">Profil</span>
+      </div>
+      <div class="nav-item" (click)="onLogout()">
+        <div class="nav-icon-wrapper logout-icon">
+          <ion-icon name="log-out-outline"></ion-icon>
+        </div>
+        <span class="nav-label">Keluar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom spacing -->
+  <div style="height: 24px;"></div>
+</ion-content>

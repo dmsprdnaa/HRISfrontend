@@ -1,0 +1,222 @@
+.profile-banner {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  padding: 30px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+
+  .avatar-wrapper {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+    .avatar-placeholder {
+      font-size: 28px;
+      font-weight: 700;
+      color: #4f46e5;
+      background: #ffffff;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .profile-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    letter-spacing: 0.2px;
+  }
+
+  .profile-role {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.9;
+    margin: 0;
+  }
+}
+
+.profile-content {
+  padding: 12px 12px 30px;
+  margin-top: -20px;
+}
+
+.profile-card {
+  margin: 12px 0;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f1f5f9;
+  background: #ffffff;
+
+  ion-card-content {
+    padding: 18px 16px;
+  }
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 16px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 10px;
+
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #fafafa;
+    font-size: 14px;
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-label {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .info-value {
+      color: #0f172a;
+      font-weight: 600;
+      text-align: right;
+    }
+  }
+}
+
+.form-group {
+  margin-bottom: 16px;
+
+  .form-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 6px;
+    display: block;
+    padding-left: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .form-input {
+    --background: #f8fafc;
+    --border-radius: 12px;
+    --padding-start: 12px;
+    --padding-end: 12px;
+    --min-height: 46px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    font-size: 14px;
+    transition: all 0.2s ease;
+
+    &:focus-within {
+      border-color: #4f46e5;
+      --background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    ion-input {
+      --padding-top: 10px;
+      --padding-bottom: 10px;
+    }
+  }
+
+  .textarea-input {
+    align-items: flex-start;
+
+    ion-textarea {
+      --padding-top: 10px;
+      --padding-bottom: 10px;
+      font-size: 14px;
+    }
+  }
+
+  .password-mismatch-warning {
+    color: #ef4444;
+    font-size: 11px;
+    margin-top: 6px;
+    font-weight: 500;
+    padding-left: 2px;
+  }
+}
+
+.save-btn {
+  margin-top: 20px;
+  --border-radius: 12px;
+  height: 48px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  ion-spinner {
+    margin-right: 8px;
+  }
+}
+
+:host-context(.ion-palette-dark) {
+  .profile-card {
+    background: #121212;
+    border: 1px solid #222222;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+    .card-title {
+      color: #ffffff;
+      border-bottom: 1px solid #222222;
+    }
+
+    .info-row {
+      border-bottom: 1px solid #222222;
+
+      .info-label {
+        color: #94a3b8;
+      }
+
+      .info-value {
+        color: #ffffff;
+      }
+    }
+  }
+
+  .form-group {
+    .form-label {
+      color: #cbd5e1;
+    }
+
+    .form-input {
+      --background: #000000;
+      border-color: #222222;
+      color: #ffffff;
+
+      &:focus-within {
+        border-color: #818cf8;
+        --background: #121212;
+        box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
+      }
+    }
+  }
+}
+

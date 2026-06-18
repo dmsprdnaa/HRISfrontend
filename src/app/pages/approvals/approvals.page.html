@@ -1,0 +1,169 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ currentSegment === 'leaves' ? 'Persetujuan Cuti' : 'Persetujuan Lembur' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleTheme()" fill="clear" class="theme-toggle-btn">
+        <ion-icon slot="icon-only" [name]="themeService.isDark ? 'moon' : 'sunny-outline'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar color="primary" *ngIf="!lockedSegment">
+    <ion-segment [(ngModel)]="currentSegment" mode="md" style="--background: transparent;">
+      <ion-segment-button value="leaves">
+        <ion-label>Pengajuan Cuti</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="overtimes">
+        <ion-label>Pengajuan Lembur</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingText="Tarik untuk refresh" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading Skeletons -->
+  <div *ngIf="isLoading" style="padding: 12px;">
+    <ion-card *ngFor="let i of [1,2,3]" class="approval-card skeleton-card">
+      <ion-card-content>
+        <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+          <ion-avatar style="width: 40px; height: 40px;"><ion-skeleton-text [animated]="true"></ion-skeleton-text></ion-avatar>
+          <div style="flex: 1;">
+            <ion-skeleton-text [animated]="true" style="width: 50%; height: 16px; margin-bottom: 6px;"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 30%; height: 12px;"></ion-skeleton-text>
+          </div>
+        </div>
+        <ion-skeleton-text [animated]="true" style="width: 80%; height: 14px; margin-bottom: 16px;"></ion-skeleton-text>
+        <div style="display: flex; gap: 8px;">
+          <ion-skeleton-text [animated]="true" style="width: 48%; height: 36px; border-radius: 8px;"></ion-skeleton-text>
+          <ion-skeleton-text [animated]="true" style="width: 48%; height: 36px; border-radius: 8px;"></ion-skeleton-text>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Main Content When Loaded -->
+  <div *ngIf="!isLoading">
+
+    <!-- LEAVES TAB -->
+    <div *ngIf="currentSegment === 'leaves'">
+      <div *ngIf="pendingLeaves.length === 0" class="empty-state">
+        <ion-icon name="checkmark-done-circle-outline" color="medium"></ion-icon>
+        <h3>Semua Beres!</h3>
+        <p>Tidak ada pengajuan cuti pending yang perlu diproses.</p>
+      </div>
+
+      <div *ngIf="pendingLeaves.length > 0" class="approval-list">
+        <ion-card *ngFor="let leave of pendingLeaves" class="approval-card">
+          <ion-card-content>
+            <!-- User Header Row -->
+            <div class="user-info-row">
+              <div class="avatar-initials">
+                {{ leave.user?.name?.substring(0,2)?.toUpperCase() || 'EM' }}
+              </div>
+              <div class="user-details">
+                <h4>{{ leave.user?.name || 'Nama Karyawan' }}</h4>
+                <p>{{ leave.user?.position || '-' }} &bull; {{ leave.user?.department || '-' }}</p>
+              </div>
+            </div>
+
+            <!-- Leave Info Row -->
+            <div class="request-details">
+              <div class="detail-item">
+                <span class="detail-label">Jenis Cuti</span>
+                <span class="detail-value highlight">{{ getLeaveTypeLabel(leave.leave_type) }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Periode</span>
+                <span class="detail-value">{{ formatDateRange(leave.start_date, leave.end_date) }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Durasi</span>
+                <span class="detail-value day-badge">{{ getDayCount(leave.start_date, leave.end_date) }} hari</span>
+              </div>
+              <div class="detail-item reason-item">
+                <span class="detail-label">Alasan</span>
+                <p class="reason-text">"{{ leave.reason }}"</p>
+              </div>
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div class="action-buttons-row">
+              <ion-button fill="outline" color="danger" class="btn-action" (click)="handleLeaveApproval(leave, false)">
+                <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+                Tolak
+              </ion-button>
+              <ion-button fill="solid" color="success" class="btn-action" (click)="handleLeaveApproval(leave, true)">
+                <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+                Setujui
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+    <!-- OVERTIMES TAB -->
+    <div *ngIf="currentSegment === 'overtimes'">
+      <div *ngIf="pendingOvertimes.length === 0" class="empty-state">
+        <ion-icon name="checkmark-done-circle-outline" color="medium"></ion-icon>
+        <h3>Semua Beres!</h3>
+        <p>Tidak ada pengajuan lembur pending yang perlu diproses.</p>
+      </div>
+
+      <div *ngIf="pendingOvertimes.length > 0" class="approval-list">
+        <ion-card *ngFor="let ot of pendingOvertimes" class="approval-card">
+          <ion-card-content>
+            <!-- User Header Row -->
+            <div class="user-info-row">
+              <div class="avatar-initials">
+                {{ ot.user?.name?.substring(0,2)?.toUpperCase() || 'EM' }}
+              </div>
+              <div class="user-details">
+                <h4>{{ ot.user?.name || 'Nama Karyawan' }}</h4>
+                <p>{{ ot.user?.position || '-' }} &bull; {{ ot.user?.department || '-' }}</p>
+              </div>
+            </div>
+
+            <!-- Overtime Info Row -->
+            <div class="request-details">
+              <div class="detail-item">
+                <span class="detail-label">Tanggal Lembur</span>
+                <span class="detail-value">{{ formatDate(ot.overtime_date) }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Durasi</span>
+                <span class="detail-value highlight">{{ ot.duration_hours }} Jam</span>
+              </div>
+              <div class="detail-item reason-item">
+                <span class="detail-label">Alasan</span>
+                <p class="reason-text">"{{ ot.reason }}"</p>
+              </div>
+            </div>
+
+            <!-- Action Buttons Row -->
+            <div class="action-buttons-row">
+              <ion-button fill="outline" color="danger" class="btn-action" (click)="handleOvertimeApproval(ot, false)">
+                <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+                Tolak
+              </ion-button>
+              <ion-button fill="solid" color="success" class="btn-action" (click)="handleOvertimeApproval(ot, true)">
+                <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+                Setujui
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom spacing -->
+  <div style="height: 24px;"></div>
+</ion-content>

@@ -1,0 +1,277 @@
+.filter-section {
+  padding: 16px 16px 4px;
+
+  .month-select {
+    --background: #f8fafc;
+    --border-radius: 12px;
+    --padding-start: 16px;
+    --padding-end: 12px;
+    --min-height: 52px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+
+    ion-icon {
+      font-size: 20px;
+      margin-right: 8px;
+    }
+  }
+}
+
+.attendance-list {
+  padding: 4px 12px 24px;
+}
+
+.attendance-card {
+  margin: 8px 0;
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f1f5f9;
+
+  ion-card-content {
+    padding: 16px;
+  }
+
+  .card-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+
+    .date-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+
+      ion-icon {
+        font-size: 18px;
+      }
+    }
+  }
+
+  .status-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: capitalize;
+    letter-spacing: 0.3px;
+  }
+
+  .discipline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+
+    ion-icon {
+      font-size: 14px;
+    }
+
+    &.badge-ontime {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success, #10b981);
+    }
+
+    &.badge-late {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--danger, #ef4444);
+    }
+  }
+
+  .time-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 12px 16px;
+
+    .time-block {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .time-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: #64748b;
+        font-weight: 500;
+
+        ion-icon {
+          font-size: 16px;
+        }
+      }
+
+      .time-value {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e293b;
+        letter-spacing: 0.5px;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    .time-divider {
+      width: 1px;
+      height: 36px;
+      background: #e2e8f0;
+    }
+  }
+
+  .notes-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+
+    ion-icon {
+      font-size: 16px;
+      margin-top: 1px;
+    }
+
+    .notes-text {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+  }
+
+  .team-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid #f1f5f9;
+
+    .team-info {
+      .team-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e293b;
+      }
+
+      .team-position {
+        font-size: 12px;
+        color: #64748b;
+        margin-top: 2px;
+      }
+    }
+  }
+}
+
+.skeleton-card {
+  ion-card-content {
+    padding: 20px;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 32px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #94a3b8;
+    margin: 0;
+  }
+}
+
+:host-context(.ion-palette-dark) {
+  .filter-section {
+    .month-select {
+      --background: #000000;
+      border-color: #222222;
+      color: #ffffff;
+    }
+  }
+
+  .attendance-card {
+    background: #121212;
+    border-color: #222222;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+    .card-header-row {
+      .date-label {
+        color: #ffffff;
+      }
+    }
+
+    .time-row {
+      background: #000000;
+
+      .time-block {
+        .time-label {
+          color: #cbd5e1;
+        }
+        .time-value {
+          color: #ffffff;
+        }
+      }
+
+      .time-divider {
+        background: #222222;
+      }
+    }
+
+    .notes-row {
+      border-top-color: #222222;
+
+      .notes-text {
+        color: #cbd5e1;
+      }
+    }
+
+    .team-row {
+      border-top-color: #222222;
+
+      .team-info {
+        .team-name {
+          color: #ffffff;
+        }
+
+        .team-position {
+          color: #cbd5e1;
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    h3 {
+      color: #ffffff;
+    }
+    p {
+      color: #94a3b8;
+    }
+  }
+}
+

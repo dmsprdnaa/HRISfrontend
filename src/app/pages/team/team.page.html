@@ -1,0 +1,76 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Tim Saya</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleTheme()" fill="clear" class="theme-toggle-btn">
+        <ion-icon slot="icon-only" [name]="themeService.isDark ? 'moon' : 'sunny-outline'"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingText="Tarik untuk refresh" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Team Summary Card -->
+  <div class="team-header">
+    <div class="team-header-icon">
+      <ion-icon name="people"></ion-icon>
+    </div>
+    <div class="team-header-info">
+      <h3>Anggota Tim</h3>
+      <p>{{ teamMembers.length }} orang</p>
+    </div>
+  </div>
+
+  <!-- Loading Skeleton -->
+  <div *ngIf="isLoading" class="member-list">
+    <ion-card *ngFor="let i of [1,2,3,4]" class="member-card skeleton-card">
+      <ion-card-content>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <ion-skeleton-text [animated]="true" style="width: 48px; height: 48px; border-radius: 50%;"></ion-skeleton-text>
+          <div style="flex: 1;">
+            <ion-skeleton-text [animated]="true" style="width: 60%; height: 16px; margin-bottom: 8px;"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 40%; height: 14px;"></ion-skeleton-text>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Team Member List -->
+  <div *ngIf="!isLoading && teamMembers.length > 0" class="member-list">
+    <ion-card *ngFor="let member of teamMembers" class="member-card">
+      <ion-card-content>
+        <div class="member-row">
+          <div class="member-avatar">
+            {{ getInitials(member.name) }}
+          </div>
+          <div class="member-info">
+            <h4 class="member-name">{{ member.name }}</h4>
+            <p class="member-position">
+              <ion-icon name="briefcase-outline" class="info-icon"></ion-icon>
+              {{ member.position?.name || 'Belum ada posisi' }}
+            </p>
+            <p class="member-email">
+              <ion-icon name="mail-outline" class="info-icon"></ion-icon>
+              {{ member.email }}
+            </p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && teamMembers.length === 0" class="empty-state">
+    <ion-icon name="people-outline" color="medium"></ion-icon>
+    <h3>Belum Ada Anggota Tim</h3>
+    <p>Anda belum memiliki bawahan yang terdaftar.</p>
+  </div>
+</ion-content>

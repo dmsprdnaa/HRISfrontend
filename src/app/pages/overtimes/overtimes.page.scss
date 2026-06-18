@@ -1,0 +1,282 @@
+.overtime-list {
+  padding: 16px 12px 100px;
+}
+
+.overtime-card {
+  margin: 8px 0;
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f1f5f9;
+
+  ion-card-content {
+    padding: 16px;
+  }
+
+  .card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+
+    .duration-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4f46e5;
+      background: #eef2ff;
+      padding: 4px 12px;
+      border-radius: 20px;
+
+      ion-icon {
+        font-size: 16px;
+      }
+    }
+  }
+
+  .status-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: capitalize;
+    letter-spacing: 0.3px;
+  }
+
+  .date-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+
+    ion-icon {
+      font-size: 18px;
+    }
+  }
+
+  .reason-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+
+    ion-icon {
+      font-size: 16px;
+      margin-top: 2px;
+    }
+
+    span {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+  }
+
+  .rejection-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 8px;
+    background: #fef2f2;
+    padding: 8px 12px;
+    border-radius: 8px;
+
+    ion-icon {
+      font-size: 16px;
+      margin-top: 2px;
+    }
+
+    span {
+      font-size: 13px;
+      color: #dc2626;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+  }
+}
+
+.skeleton-card {
+  ion-card-content {
+    padding: 20px;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 32px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #94a3b8;
+    margin: 0 0 20px;
+  }
+
+  .empty-cta {
+    --border-radius: 12px;
+    font-weight: 600;
+  }
+}
+
+// Modal form styling
+.modal-content {
+  --background: #f8fafc;
+}
+
+.form-container {
+  padding: 20px 16px 40px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+    padding-left: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .form-input {
+    --background: #ffffff;
+    --border-radius: 12px;
+    --padding-start: 16px;
+    --padding-end: 12px;
+    --min-height: 50px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: border-color 0.2s ease;
+
+    &:focus-within {
+      border-color: #4f46e5;
+    }
+
+    ion-icon {
+      font-size: 20px;
+      margin-right: 8px;
+    }
+  }
+
+  .textarea-input {
+    align-items: flex-start;
+
+    ion-icon {
+      margin-top: 14px;
+    }
+
+    ion-textarea {
+      --padding-top: 12px;
+      font-size: 14px;
+    }
+  }
+}
+
+.submit-btn {
+  margin-top: 28px;
+  --border-radius: 14px;
+  height: 52px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  ion-spinner {
+    margin-right: 8px;
+  }
+}
+
+ion-fab {
+  filter: none;
+}
+
+ion-fab-button {
+  --box-shadow: none;
+  box-shadow: none;
+  --background-activated: var(--ion-color-primary);
+  --background-focused: var(--ion-color-primary);
+  --ripple-color: transparent;
+
+  &::part(native) {
+    box-shadow: none !important;
+    filter: none !important;
+  }
+}
+
+ion-fab-button[color="primary"] {
+  --box-shadow: none !important;
+  box-shadow: none !important;
+
+  &::part(native) {
+    box-shadow: none !important;
+    filter: none !important;
+  }
+}
+
+:host-context(.ion-palette-dark) {
+  .overtime-card {
+    background: #121212;
+    border-color: #222222;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+    .card-top-row {
+      .duration-badge {
+        color: #a5b4fc;
+        background: #1e1b4b;
+      }
+    }
+
+    .date-row {
+      color: #ffffff;
+    }
+
+    .reason-row {
+      border-top-color: #222222;
+
+      span {
+        color: #cbd5e1;
+      }
+    }
+
+    .rejection-row {
+      background: rgba(239, 68, 68, 0.15);
+      span {
+        color: #f87171;
+      }
+    }
+  }
+
+  .empty-state {
+    h3 {
+      color: #ffffff;
+    }
+    p {
+      color: #94a3b8;
+    }
+  }
+
+}
+
+

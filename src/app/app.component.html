@@ -1,0 +1,24 @@
+<!-- Premium Dynamic Splash Loading Screen -->
+<div *ngIf="showSplash" class="splash-screen" [class.dark]="themeService.isDark">
+  <div class="splash-content">
+    <div class="logo-wrapper">
+      <div class="logo-circle">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+      </div>
+    </div>
+    <h1 class="app-title">HRIS</h1>
+    <div class="spinner-wrapper">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+  </div>
+</div>
+
+<ion-app [style.display]="showSplash ? 'none' : 'block'">
+  <ion-router-outlet></ion-router-outlet>
+</ion-app>
+
